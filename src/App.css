@@ -1,38 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.app-header {
+  background: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+}
+
+.app-container {
+  display: flex;
+  height: calc(100vh - 70px);
+}
+
+.field-palette {
+  width: 200px;
+  background: white;
+  padding: 1rem;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+.field-palette h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.field-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.field-item:hover {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+.field-icon {
+  font-size: 1.2rem;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.pdf-viewer-container {
+  flex: 1;
+  padding: 1rem;
+  overflow: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.pdf-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.pdf-controls button {
+  padding: 0.5rem 1rem;
+  background: #007bff;
   color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.pdf-controls button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.pdf-canvas-wrapper {
+  position: relative;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.draggable-field {
+  border: 2px dashed #007bff;
+  background: rgba(0, 123, 255, 0.1);
+  cursor: move;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #333;
+}
+
+.draggable-field.selected {
+  border-color: #28a745;
+  background: rgba(40, 167, 69, 0.15);
+}
+
+.draggable-field.text {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.draggable-field.signature {
+  background: rgba(255, 193, 7, 0.2);
+}
+
+.draggable-field.image {
+  background: rgba(23, 162, 184, 0.2);
+}
+
+.draggable-field.date {
+  background: rgba(108, 117, 125, 0.2);
+}
+
+.draggable-field.radio {
+  background: rgba(220, 53, 69, 0.2);
+}
+
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: #28a745;
+  border: 2px solid white;
+  cursor: nwse-resize;
+  border-radius: 2px;
+}
+
+.signature-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  min-width: 300px;
+}
+
+.signature-panel h3 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.signature-canvas-wrapper {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.signature-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.signature-controls button {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.signature-controls button:hover {
+  background: #f8f9fa;
+}
+
+.action-buttons {
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sign-button {
+  padding: 0.75rem 2rem;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.sign-button:hover {
+  background: #218838;
+}
+
+.delete-button {
+  padding: 0.75rem 1.25rem;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.delete-button:hover {
+  background: #c82333;
+}
+
+.field-text,
+.field-signature,
+.field-image,
+.field-date,
+.field-radio {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
